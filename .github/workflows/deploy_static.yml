@@ -86,6 +86,11 @@ jobs:
         run: |
           find . -mindepth 2 -type d -name '.git' -exec rm -rf {} +  
   
+      # Build the demo with all packages (note: the reports committed to `main` are not modified):
+      - name: 'Add the side menu to a copy of all reports'
+        run: |
+          node panel-demo/panel-prototype/build_site.js . panel-demo
+
       # Setup the GitHub Pages environment:
       - name: 'Setup Pages'
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
