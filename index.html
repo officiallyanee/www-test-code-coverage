@@ -16,7 +16,7 @@ p {
 	padding: 20px;
 }
 </style>
-<script src="./panel-prototype/panel.js"></script>
+<style>html:not(.has-side-menu) body{padding-left:48px}@media(min-width:1080px){html:not(.has-side-menu):not(.side-menu-closed) body{padding-left:350px}}</style><script>try{if(JSON.parse(sessionStorage.getItem('coverage-side-menu-state')).open===false){document.documentElement.classList.add('side-menu-closed')}}catch(e){}</script><script src="./panel-prototype/panel.js" defer></script>
 </head>
 <body>
 <p>Select a package to view its coverage report. This is a demo, not the official site.</p>
