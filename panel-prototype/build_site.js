@@ -57,8 +57,8 @@ var RE_SPRITE = /url\((?:\.\.\/)*sort-arrow/g;
 // Regular expression for matching the line coverage percentage displayed at the top of a report:
 var RE_LINES = /<span class="strong">([\d.]+)% <\/span>\s*<span class="quiet">Lines<\/span>/;
 
-// Markup which reserves space for the side menu before the side menu loads:
-var RESERVE = '<style>html:not(.has-side-menu) body{padding-left:48px}@media(min-width:1080px){html:not(.has-side-menu):not(.side-menu-closed) body{padding-left:350px}}</style><script>try{if(JSON.parse(sessionStorage.getItem(\'coverage-side-menu-state\')).open===false){document.documentElement.classList.add(\'side-menu-closed\')}}catch(e){}</script>';
+// Markup which reserves space for the side menu and displays its background before the side menu loads (note: colors and sizes match `side_menu.css`):
+var RESERVE = '<style>html:not(.has-side-menu) body{padding-left:48px}@media(min-width:1080px){html:not(.has-side-menu):not(.side-menu-closed) body{padding-left:350px}html:not(.side-menu-ready):not(.side-menu-closed) body::before{content:"";position:fixed;top:0;bottom:0;left:0;width:350px;background:linear-gradient(#1f1f1f,#1f1f1f) 0 76px/100% 40px no-repeat,linear-gradient(#242627,#242627) 0 116px no-repeat,linear-gradient(145deg,#1D1F20,#404348)}}</style><script>try{if(JSON.parse(sessionStorage.getItem(\'coverage-side-menu-state\')).open===false){document.documentElement.classList.add(\'side-menu-closed\')}}catch(e){}</script>';
 
 
 // FUNCTIONS //
@@ -117,7 +117,7 @@ function addPanel( html, file ) {
 	up = file.replace( /[^/]+/g, '..' ).slice( 0, -2 );
 	foot = parts[ 1 ].slice( i ).replace( RE_LINKS, '$1'+up+'$2"' );
 	return parts[ 0 ].replace( RE_LINKS, '$1'+up+'$2"' ).replace( RE_SPRITE, 'url('+up+'sort-arrow' ) +
-		'<meta name="robots" content="noindex">' + RESERVE + '<script src="'+up+'panel-prototype/panel.js" defer></script>\n</head>' +
+		'<meta name="robots" content="noindex">' + RESERVE + '<script src="'+up+'panel-prototype/panel.js" defer onerror="document.documentElement.classList.add(\'side-menu-closed\')"></script>\n</head>' +
 		parts[ 1 ].slice( 0, i ) + foot;
 }
 

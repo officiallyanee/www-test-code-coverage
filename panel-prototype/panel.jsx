@@ -553,6 +553,9 @@ function main() {
 		function mount() {
 			var el = document.createElement( 'div' );
 			document.body.insertBefore( el, document.body.firstChild );
+
+			// Remove the placeholder displayed while the side menu loads:
+			document.documentElement.classList.add( 'side-menu-ready' );
 			if ( error ) {
 				el.innerHTML = '<div class="side-menu-drawer"><p class="side-menu-error" role="alert">Unable to load packages.</p></div>';
 				return;
